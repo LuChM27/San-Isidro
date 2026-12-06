@@ -1,0 +1,29 @@
+name: Adjuntar zip al release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Etiqueta del release (ej. v1.0.0)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Armar feria-san-isidro.zip
+        run: |
+          git archive --format=zip --prefix=feria-san-isidro/ -o feria-san-isidro.zip HEAD \
+            feria requirements.txt run.py respaldar.py iniciar.bat tunel.bat respaldar.bat README.md
+          unzip -l feria-san-isidro.zip | tail -1
+      - name: Subir al release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: gh release upload "$TAG" feria-san-isidro.zip --clobber

@@ -27,7 +27,8 @@ Funciona en un portátil con Windows que hace de servidor. Los voluntarios la ab
 
 ### Paso 1 — Descargar (una sola vez)
 
-1. Entra a la sección **[Releases](../../releases/latest)** de este repositorio y descarga **`feria-san-isidro.zip`**.
+1. Descarga la app con este enlace: **[⬇️ Descargar la Feria de San Isidro (.zip)](https://github.com/LuChM27/San-Isidro/archive/refs/heads/main.zip)**.
+   También está en **[Releases](https://github.com/LuChM27/San-Isidro/releases/latest)**, como `feria-san-isidro.zip`.
 2. Haz clic derecho sobre el archivo, elige **Extraer todo…** y descomprímelo, por ejemplo en el **Escritorio**.
 
 ### Paso 2 — Instalar Python (una sola vez)
@@ -102,6 +103,8 @@ Cuando termine, cierra esa ventana.
 ---
 
 ## 🛠️ Para desarrolladores
+
+**Publicar una versión:** en GitHub ve a **Releases → Draft a new release**, crea la etiqueta (por ejemplo `v1.0.0`) y haz clic en **Publish**. La acción `.github/workflows/release.yml` arma `feria-san-isidro.zip` y lo adjunta al release automáticamente.
 
 Python 3.10+, Flask, SQLite, openpyxl, reportlab y waitress.
 
