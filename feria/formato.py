@@ -1,0 +1,43 @@
+DENOMINACIONES = [100000, 50000, 20000, 10000, 5000, 2000, 1000]
+CATEGORIAS = ["Comida", "Bebidas", "Artículos", "Rifas", "Dinero"]
+MEDIOS = {"efectivo": "Efectivo", "transferencia": "Transferencia"}
+
+
+def pesos(valor):
+    if valor is None or valor == "":
+        return ""
+    return "$" + f"{int(round(valor)):,}".replace(",", ".")
+
+
+def numero(valor):
+    """Muestra 3.0 como 3 y 2.5 como 2,5."""
+    if valor is None:
+        return ""
+    if float(valor).is_integer():
+        return f"{int(valor):,}".replace(",", ".")
+    return str(valor).replace(".", ",")
+
+
+def parse_pesos(texto):
+    """'70.000' o '$70000' -> 70000. None si no es válido."""
+    limpio = str(texto or "").replace("$", "").replace(".", "").replace(" ", "").strip()
+    if not limpio.isdigit():
+        return None
+    return int(limpio)
+
+
+def parse_cantidad(texto):
+    limpio = str(texto or "").strip().replace(",", ".")
+    try:
+        valor = float(limpio)
+    except ValueError:
+        return None
+    if valor != valor or valor in (float("inf"), float("-inf")):
+        return None
+    return valor
+
+
+def registrar_filtros(app):
+    app.jinja_env.filters["pesos"] = pesos
+    app.jinja_env.filters["numero"] = numero
+    app.jinja_env.globals.update(DENOMINACIONES=DENOMINACIONES, CATEGORIAS=CATEGORIAS, MEDIOS=MEDIOS)

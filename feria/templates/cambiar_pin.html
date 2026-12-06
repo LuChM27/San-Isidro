@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="tarjeta">
+  <h1>Cambiar mi PIN</h1>
+  <form method="post" class="form">
+    <label>PIN actual <input name="actual" type="password" inputmode="numeric" required></label>
+    <label>PIN nuevo (4 a 8 números) <input name="nuevo" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required></label>
+    <label>Repite el PIN nuevo <input name="confirmar" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required></label>
+    <button class="boton boton-principal boton-grande">Guardar PIN</button>
+  </form>
+</section>
+{% endblock %}

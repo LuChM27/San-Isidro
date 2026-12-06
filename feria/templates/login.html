@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Ingresar · Feria San Isidro{% endblock %}
+{% block content %}
+<section class="tarjeta login">
+  <div class="login-sello" aria-hidden="true">⛪</div>
+  <h1>¡Bienvenido a la feria!</h1>
+  <p class="sutil">Ingresa con tu nombre y tu PIN.</p>
+  {% if error %}<div class="aviso aviso-error" role="alert">{{ error }}</div>{% endif %}
+  <form method="post" class="form">
+    <label>Nombre
+      <input name="nombre" autocomplete="username" autocapitalize="none" required value="{{ request.form.get('nombre','') }}">
+    </label>
+    <label>PIN
+      <input name="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" required>
+    </label>
+    <button class="boton boton-principal boton-grande">Ingresar</button>
+  </form>
+</section>
+{% endblock %}
