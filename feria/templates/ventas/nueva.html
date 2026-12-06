@@ -6,7 +6,7 @@
   <a href="{{ url_for('ventas.lista') }}">Historial</a>
 </nav>
 {% set f = request.form %}
-<form method="post" class="form" id="form-venta" autocomplete="off">
+<form method="post" class="form" id="form-venta" autocomplete="off">{{ csrf() }}
   <section class="tarjeta form">
     <label>¿Cuánto paga?
       <input class="campo-monto" name="monto" id="monto" inputmode="numeric" placeholder="$0" required value="{{ f.get('monto','') }}">

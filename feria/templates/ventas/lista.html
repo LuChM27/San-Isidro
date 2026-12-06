@@ -19,7 +19,7 @@
     <div class="item-meta">#{{ v.id }} · {{ v.fecha[5:16] }} · {{ v.usuario }}{% if v.referencia %} · Ref: {{ v.referencia }}{% endif %}</div>
     {% if g.user['rol']=='admin' and not v.anulada %}
     <details class="item-acciones"><summary>Anular</summary>
-      <form method="post" action="{{ url_for('reportes.anular', tipo='venta', id=v.id) }}" onsubmit="return confirm('¿Anular la venta #{{ v.id }}?')">
+      <form method="post" action="{{ url_for('reportes.anular', tipo='venta', id=v.id) }}" onsubmit="return confirm('¿Anular la venta #{{ v.id }}?')">{{ csrf() }}
         <button class="boton boton-peligro">Sí, anular esta venta</button>
       </form>
     </details>
@@ -29,4 +29,5 @@
   <div class="vacio"><span>💵</span>Aún no hay ventas de bonos.</div>
   {% endfor %}
 </section>
+{% include "paginacion.html" %}
 {% endblock %}

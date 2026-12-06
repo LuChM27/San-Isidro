@@ -1,0 +1,7 @@
+{% if pag.paginas > 1 %}
+<nav class="paginacion" aria-label="Páginas">
+  {% if pag.pagina > 1 %}<a class="boton" href="{{ url_for(request.endpoint, pagina=pag.pagina-1, por_pagina=pag.por_pagina) }}">← Más recientes</a>{% else %}<span></span>{% endif %}
+  <span class="sutil">Página {{ pag.pagina }} de {{ pag.paginas }} · {{ pag.total }} registros</span>
+  {% if pag.pagina < pag.paginas %}<a class="boton" href="{{ url_for(request.endpoint, pagina=pag.pagina+1, por_pagina=pag.por_pagina) }}">Anteriores →</a>{% else %}<span></span>{% endif %}
+</nav>
+{% endif %}

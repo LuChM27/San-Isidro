@@ -222,3 +222,4 @@ legend { font-weight: 600; margin-bottom: .4rem; font-size: .95rem; }
 
 .export-botones { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
 .oculto { display: none !important; }
+.paginacion { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-top: 1rem; flex-wrap: wrap; text-align: center; }

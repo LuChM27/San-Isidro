@@ -1,5 +1,6 @@
 import os
 import secrets
+from datetime import timedelta
 
 from flask import Flask
 
@@ -22,6 +23,7 @@ def create_app(test_config=None):
         DATABASE=os.path.join(app.instance_path, "feria.db"),
         SESSION_COOKIE_SAMESITE="Lax",
         SESSION_COOKIE_HTTPONLY=True,
+        PERMANENT_SESSION_LIFETIME=timedelta(hours=12),
     )
     if test_config:
         app.config.update(test_config)
@@ -35,6 +37,7 @@ def create_app(test_config=None):
         db.init_db()
 
     registrar_filtros(app)
+    app.jinja_env.globals["csrf"] = auth.csrf_input
     app.register_blueprint(auth.bp)
     app.register_blueprint(ventas.bp)
     app.register_blueprint(donaciones.bp)

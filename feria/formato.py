@@ -1,3 +1,7 @@
+import re
+
+from markupsafe import Markup
+
 DENOMINACIONES = [100000, 50000, 20000, 10000, 5000, 2000, 1000]
 CATEGORIAS = ["Comida", "Bebidas", "Artículos", "Rifas", "Dinero"]
 MEDIOS = {"efectivo": "Efectivo", "transferencia": "Transferencia"}
@@ -18,12 +22,17 @@ def numero(valor):
     return str(valor).replace(".", ",")
 
 
+MAX_PESOS = 1_000_000_000
+MAX_CANTIDAD = 1_000_000
+
+
 def parse_pesos(texto):
-    """'70.000' o '$70000' -> 70000. None si no es válido."""
+    """'70.000' o '$70000' -> 70000. None si no es válido o es exagerado."""
     limpio = str(texto or "").replace("$", "").replace(".", "").replace(" ", "").strip()
-    if not limpio.isdigit():
+    if not re.fullmatch(r"[0-9]{1,12}", limpio):
         return None
-    return int(limpio)
+    valor = int(limpio)
+    return valor if valor <= MAX_PESOS else None
 
 
 def parse_cantidad(texto):
@@ -32,7 +41,7 @@ def parse_cantidad(texto):
         valor = float(limpio)
     except ValueError:
         return None
-    if valor != valor or valor in (float("inf"), float("-inf")):
+    if valor != valor or abs(valor) > MAX_CANTIDAD:
         return None
     return valor
 

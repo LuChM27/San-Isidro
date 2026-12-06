@@ -1,6 +1,9 @@
 """Inicia la app de la Feria de San Isidro en http://localhost:5000"""
 import os
 import socket
+import sys
+import threading
+import webbrowser
 
 from waitress import serve
 
@@ -27,4 +30,6 @@ if __name__ == "__main__":
     print(f"  Base de datos:         {app.config['DATABASE']}")
     print("  Para apagar: cierra esta ventana o presiona Ctrl+C")
     print("=" * 60)
+    if "--sin-navegador" not in sys.argv:
+        threading.Timer(1.5, webbrowser.open, [f"http://localhost:{PUERTO}"]).start()
     serve(app, host="0.0.0.0", port=PUERTO, threads=8)

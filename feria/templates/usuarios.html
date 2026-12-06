@@ -3,7 +3,7 @@
 <h1 class="titulo">Usuarios</h1>
 <section class="tarjeta">
   <h2>Nuevo usuario</h2>
-  <form method="post" class="form form-fila">
+  <form method="post" class="form form-fila">{{ csrf() }}
     <input type="hidden" name="accion" value="crear">
     <label>Nombre <input name="nombre" required value="{{ request.form.get('nombre','') if request.form.get('accion')=='crear' else '' }}"></label>
     <label>PIN <input name="pin" inputmode="numeric" pattern="[0-9]{4,8}" required></label>
@@ -24,13 +24,13 @@
     {% if u['id'] != g.user['id'] %}
     <details class="item-acciones">
       <summary>Opciones</summary>
-      <form method="post" class="form form-fila">
+      <form method="post" class="form form-fila">{{ csrf() }}
         <input type="hidden" name="id" value="{{ u['id'] }}">
         <input type="hidden" name="accion" value="reset">
         <label>Nuevo PIN <input name="pin" inputmode="numeric" pattern="[0-9]{4,8}" required></label>
         <button class="boton">Restablecer PIN</button>
       </form>
-      <form method="post">
+      <form method="post">{{ csrf() }}
         <input type="hidden" name="id" value="{{ u['id'] }}">
         <input type="hidden" name="accion" value="toggle">
         <button class="boton {{ 'boton-peligro' if u['activo'] else '' }}">{{ 'Desactivar' if u['activo'] else 'Activar' }}</button>

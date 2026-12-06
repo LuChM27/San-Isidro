@@ -17,7 +17,7 @@
     <div class="item-meta">#{{ d['id'] }} · {{ d['fecha'][5:16] }} · {{ d['usuario'] }}</div>
     {% if g.user['rol']=='admin' and not d['anulada'] %}
     <details class="item-acciones"><summary>Anular</summary>
-      <form method="post" action="{{ url_for('reportes.anular', tipo='donacion', id=d['id']) }}" onsubmit="return confirm('¿Anular la donación #{{ d['id'] }}?')">
+      <form method="post" action="{{ url_for('reportes.anular', tipo='donacion', id=d['id']) }}" onsubmit="return confirm('¿Anular la donación #{{ d['id'] }}?')">{{ csrf() }}
         <button class="boton boton-peligro">Sí, anular esta donación</button>
       </form>
     </details>
@@ -27,4 +27,5 @@
   <div class="vacio"><span>🎁</span>Aún no hay donaciones registradas.</div>
   {% endfor %}
 </section>
+{% include "paginacion.html" %}
 {% endblock %}

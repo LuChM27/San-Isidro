@@ -42,7 +42,11 @@ def test_bloqueo_tras_5_intentos(client):
     auth._intentos.clear()
 
 
-def test_admin_inicial_debe_cambiar_pin(admin):
-    assert "PIN inicial" in admin.get("/").get_data(as_text=True)
-    admin.post("/cambiar-pin", data={"actual": "1234", "nuevo": "5678", "confirmar": "5678"})
-    assert "PIN inicial" not in admin.get("/").get_data(as_text=True)
+def test_admin_inicial_debe_cambiar_pin(app, client):
+    from tests.conftest import marcar_pin_inicial
+    marcar_pin_inicial(app)
+    login(client)
+    assert "PIN inicial" in client.get("/", follow_redirects=True).get_data(as_text=True)
+    client.post("/cambiar-pin", data={"actual": "1234", "nuevo": "5678", "confirmar": "5678"})
+    r = client.get("/")
+    assert r.status_code == 200 and "PIN inicial" not in r.get_data(as_text=True)

@@ -6,7 +6,7 @@
   <a href="{{ url_for('donaciones.lista') }}">Historial</a>
 </nav>
 {% set f = request.form %}
-<form method="post" class="tarjeta form" autocomplete="off">
+<form method="post" class="tarjeta form" autocomplete="off">{{ csrf() }}
   <label>¿Quién dona?
     <input name="donante" required maxlength="120" value="{{ f.get('donante','') }}" placeholder="Nombre de la persona o familia">
   </label>

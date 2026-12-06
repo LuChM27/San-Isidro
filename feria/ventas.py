@@ -1,9 +1,11 @@
 import json
+import re
 
 from flask import Blueprint, flash, g, redirect, render_template, request, url_for
 
 from .auth import login_required
 from .db import ahora, get_db
+from .paginacion import paginar
 from .formato import DENOMINACIONES, MEDIOS, pesos, parse_pesos
 
 bp = Blueprint("ventas", __name__, url_prefix="/ventas")
@@ -16,7 +18,7 @@ def validar_venta(monto, medio, billetes):
     if medio not in MEDIOS:
         errores.append("Elige el medio de pago: efectivo o transferencia.")
     if any(c is None or c < 0 for c in billetes.values()):
-        errores.append("Las cantidades de billetes no pueden ser negativas.")
+        errores.append("Revisa las cantidades de billetes: deben ser números enteros de 0 a 99.999.")
         return errores
     suma = sum(d * c for d, c in billetes.items())
     if monto and monto > 0 and suma != monto:
@@ -28,10 +30,7 @@ def _leer_billetes(form):
     billetes = {}
     for d in DENOMINACIONES:
         texto = (form.get(f"b_{d}") or "0").strip() or "0"
-        try:
-            billetes[d] = int(texto)
-        except ValueError:
-            billetes[d] = None
+        billetes[d] = int(texto) if re.fullmatch(r"[0-9]{1,5}", texto) else None
     return billetes
 
 
@@ -63,9 +62,9 @@ def nueva():
 @bp.route("/")
 @login_required
 def lista():
-    filas = get_db().execute(
-        "SELECT v.*, u.nombre AS usuario FROM ventas v JOIN usuarios u ON u.id = v.usuario_id"
-        " ORDER BY v.id DESC LIMIT 300"
-    ).fetchall()
+    filas, pag = paginar(
+        get_db(),
+        "SELECT v.*, u.nombre AS usuario FROM ventas v JOIN usuarios u ON u.id = v.usuario_id ORDER BY v.id DESC",
+    )
     ventas = [dict(f, billetes=json.loads(f["billetes_json"])) for f in filas]
-    return render_template("ventas/lista.html", ventas=ventas)
+    return render_template("ventas/lista.html", ventas=ventas, pag=pag)

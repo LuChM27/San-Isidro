@@ -2,6 +2,7 @@ from flask import Blueprint, flash, g, redirect, render_template, request, url_f
 
 from .auth import login_required
 from .db import ahora, get_db
+from .paginacion import paginar
 from .formato import CATEGORIAS, parse_cantidad, parse_pesos
 
 bp = Blueprint("donaciones", __name__, url_prefix="/donaciones")
@@ -71,8 +72,8 @@ def nueva():
 @bp.route("/")
 @login_required
 def lista():
-    donaciones = get_db().execute(
-        "SELECT d.*, u.nombre AS usuario FROM donaciones d JOIN usuarios u ON u.id = d.usuario_id"
-        " ORDER BY d.id DESC LIMIT 300"
-    ).fetchall()
-    return render_template("donaciones/lista.html", donaciones=donaciones)
+    donaciones, pag = paginar(
+        get_db(),
+        "SELECT d.*, u.nombre AS usuario FROM donaciones d JOIN usuarios u ON u.id = d.usuario_id ORDER BY d.id DESC",
+    )
+    return render_template("donaciones/lista.html", donaciones=donaciones, pag=pag)

@@ -1,5 +1,6 @@
 """Generación de archivos Excel y PDF."""
 import io
+from xml.sax.saxutils import escape
 from datetime import datetime
 
 from openpyxl import Workbook
@@ -48,7 +49,10 @@ def _hoja(ws, encabezados, filas, anchos, columnas_pesos=()):
     gris = Font(color="999999", strike=True)
     for fila in filas:
         ws.append(fila)
-        if "ANULADA" in fila:
+        for celda in ws[ws.max_row]:
+            if isinstance(celda.value, str) and celda.value[:1] in ("=", "+", "-", "@"):
+                celda.data_type = "s"  # evita que Excel lo interprete como fórmula
+        if fila and fila[-1] == "ANULADA":
             for celda in ws[ws.max_row]:
                 celda.font = gris
     for i, ancho in enumerate(anchos, start=1):
@@ -154,7 +158,7 @@ def generar_pdf(ventas, donaciones, r, desde=None, hasta=None):
     h1 = ParagraphStyle("h1", parent=est["Title"], textColor=colors.HexColor("#" + VERDE), alignment=0, spaceAfter=2)
     h2 = ParagraphStyle("h2", parent=est["Heading2"], textColor=colors.HexColor("#" + VERDE), spaceBefore=14)
     celda = ParagraphStyle("celda", parent=est["BodyText"], fontSize=8.5, leading=10)
-    p = lambda t: Paragraph(str(t or ""), celda)
+    p = lambda t: Paragraph(escape(str(t or "")), celda)
 
     hist = [
         Paragraph(TITULO, h1),

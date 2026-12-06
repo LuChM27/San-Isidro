@@ -2,7 +2,8 @@
 {% block content %}
 <section class="tarjeta">
   <h1>Cambiar mi PIN</h1>
-  <form method="post" class="form">
+  {% if g.user['debe_cambiar_pin'] %}<div class="aviso aviso-alerta">🔒 Por seguridad, cambia el PIN inicial antes de continuar.</div>{% endif %}
+  <form method="post" class="form">{{ csrf() }}
     <label>PIN actual <input name="actual" type="password" inputmode="numeric" required></label>
     <label>PIN nuevo (4 a 8 números) <input name="nuevo" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required></label>
     <label>Repite el PIN nuevo <input name="confirmar" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required></label>
