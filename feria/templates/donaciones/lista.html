@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Donaciones · Feria San Isidro{% endblock %}
+{% block content %}
+<nav class="pestanas">
+  <a href="{{ url_for('donaciones.nueva') }}">Nueva donación</a>
+  <a href="{{ url_for('donaciones.lista') }}" aria-current="page">Historial</a>
+</nav>
+<section class="lista">
+  {% for d in donaciones %}
+  <article class="item {% if d['anulada'] %}item-anulado{% endif %}">
+    <div class="item-cuerpo">
+      <strong class="monto">{{ d['cantidad']|numero }} {{ d['unidad'] or '' }} · {{ d['articulo'] }}</strong>
+      {% if d['categoria'] %}<span class="chip">{{ d['categoria'] }}</span>{% endif %}
+      {% if d['anulada'] %}<span class="chip chip-anulada">Anulada</span>{% endif %}
+    </div>
+    <div>🙏 {{ d['donante'] }}{% if d['telefono'] %} · 📞 {{ d['telefono'] }}{% endif %}{% if d['valor_estimado'] %} · ≈ {{ d['valor_estimado']|pesos }}{% endif %}</div>
+    <div class="item-meta">#{{ d['id'] }} · {{ d['fecha'][5:16] }} · {{ d['usuario'] }}</div>
+    {% if g.user['rol']=='admin' and not d['anulada'] %}
+    <details class="item-acciones"><summary>Anular</summary>
+      <form method="post" action="{{ url_for('reportes.anular', tipo='donacion', id=d['id']) }}" onsubmit="return confirm('¿Anular la donación #{{ d['id'] }}?')">
+        <button class="boton boton-peligro">Sí, anular esta donación</button>
+      </form>
+    </details>
+    {% endif %}
+  </article>
+  {% else %}
+  <div class="vacio"><span>🎁</span>Aún no hay donaciones registradas.</div>
+  {% endfor %}
+</section>
+{% endblock %}

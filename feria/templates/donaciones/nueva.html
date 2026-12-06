@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Registrar donación · Feria San Isidro{% endblock %}
+{% block content %}
+<nav class="pestanas">
+  <a href="{{ url_for('donaciones.nueva') }}" aria-current="page">Nueva donación</a>
+  <a href="{{ url_for('donaciones.lista') }}">Historial</a>
+</nav>
+{% set f = request.form %}
+<form method="post" class="tarjeta form" autocomplete="off">
+  <label>¿Quién dona?
+    <input name="donante" required maxlength="120" value="{{ f.get('donante','') }}" placeholder="Nombre de la persona o familia">
+  </label>
+  <label>¿Qué dona?
+    <input name="articulo" required maxlength="160" value="{{ f.get('articulo','') }}" placeholder="Ej: bultos de papa, gaseosas, una rifa…">
+  </label>
+  <div class="dos-col">
+    <label>Cantidad
+      <input name="cantidad" required inputmode="decimal" value="{{ f.get('cantidad','') }}" placeholder="Ej: 3">
+    </label>
+    <label>Unidad <small>(opcional)</small>
+      <input name="unidad" list="unidades" maxlength="30" value="{{ f.get('unidad','') }}" placeholder="unidades, kg, litros…">
+      <datalist id="unidades"><option>unidades</option><option>kg</option><option>libras</option><option>litros</option><option>cajas</option><option>bultos</option><option>paquetes</option><option>pesos</option></datalist>
+    </label>
+  </div>
+  <fieldset>
+    <legend>Categoría <small class="sutil">(opcional)</small></legend>
+    <select name="categoria" id="categoria">
+      <option value="">— Sin categoría —</option>
+      {% for c in CATEGORIAS %}<option {% if f.get('categoria')==c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+      <option value="Otro" {% if f.get('categoria')=='Otro' %}selected{% endif %}>Otro…</option>
+    </select>
+  </fieldset>
+  <label id="campo-otro" class="{% if f.get('categoria')!='Otro' %}oculto{% endif %}">¿Cuál categoría?
+    <input name="categoria_otro" maxlength="60" value="{{ f.get('categoria_otro','') }}" placeholder="Escribe la categoría">
+  </label>
+  <div class="dos-col">
+    <label>Teléfono <small>(opcional)</small>
+      <input name="telefono" type="tel" inputmode="tel" maxlength="30" value="{{ f.get('telefono','') }}">
+    </label>
+    <label>Valor estimado <small>(opcional)</small>
+      <input name="valor_estimado" inputmode="numeric" value="{{ f.get('valor_estimado','') }}" placeholder="$0">
+    </label>
+  </div>
+  <button class="boton boton-principal boton-grande">Registrar donación</button>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  const sel = document.getElementById("categoria"), campo = document.getElementById("campo-otro");
+  sel.addEventListener("change", () => {
+    const otro = sel.value === "Otro";
+    campo.classList.toggle("oculto", !otro);
+    campo.querySelector("input").required = otro;
+    if (otro) campo.querySelector("input").focus();
+  });
+  const valor = document.querySelector('input[name="valor_estimado"]');
+  valor.addEventListener("input", () => {
+    const n = parseInt(valor.value.replace(/[^0-9]/g, ""), 10);
+    valor.value = n ? n.toLocaleString("es-CO").replace(/,/g, ".") : "";
+  });
+})();
+</script>
+{% endblock %}
