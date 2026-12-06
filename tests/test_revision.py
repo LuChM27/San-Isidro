@@ -69,3 +69,20 @@ def test_historial_pagina(cajero):
         cajero.post("/ventas/nueva", data={"monto": "1000", "medio": "efectivo", "b_1000": "1"})
     html = cajero.get("/ventas/?por_pagina=2&pagina=2").get_data(as_text=True)
     assert html.count('class="item ') == 1
+
+
+def test_logout_por_get_no_cierra_sesion(cajero):
+    assert cajero.get("/logout").status_code == 405
+    assert cajero.get("/").status_code == 200
+
+
+def test_logout_por_post_cierra_sesion(cajero):
+    r = cajero.post("/logout")
+    assert r.status_code == 302 and "/login" in r.headers["Location"]
+    assert cajero.get("/").status_code == 302
+
+
+def test_logout_post_sin_token_rechazado(app):
+    app.config["CSRF_ENABLED"] = True
+    c = app.test_client()
+    assert c.post("/logout").status_code == 400

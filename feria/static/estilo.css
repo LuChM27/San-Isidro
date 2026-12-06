@@ -65,7 +65,8 @@ h2 { font-size: 1.15rem; }
 }
 .menu-pop p { margin: .3rem .6rem .5rem; }
 .menu-pop a { padding: .7rem .6rem; border-radius: 10px; text-decoration: none; color: var(--tinta); }
-.menu-pop a:hover { background: var(--crema); }
+.menu-pop a:hover, .menu-salir:hover { background: var(--crema); }
+.menu-salir { font: inherit; text-align: left; width: 100%; padding: .7rem .6rem; border-radius: 10px; border: 0; background: none; color: var(--tinta); cursor: pointer; }
 
 /* Contenido */
 .contenido { max-width: 960px; margin: 0 auto; padding: 1rem; }

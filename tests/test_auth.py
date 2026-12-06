@@ -22,7 +22,7 @@ def test_cajero_no_gestiona_usuarios(cajero):
 
 def test_admin_crea_usuario(admin, client):
     admin.post("/usuarios", data={"nombre": "maria", "pin": "4321", "rol": "cajero"})
-    client.get("/logout")
+    client.post("/logout")
     r = login(client, "maria", "4321")
     assert r.status_code == 302
 

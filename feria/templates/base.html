@@ -29,7 +29,7 @@
           <a href="{{ url_for('auth.usuarios') }}">Usuarios</a>
           <a href="{{ url_for('reportes.exportar') }}">Exportar</a>
           {% endif %}
-          <a href="{{ url_for('auth.logout') }}">Salir</a>
+          <form method="post" action="{{ url_for('auth.logout') }}">{{ csrf() }}<button class="menu-salir">Salir</button></form>
         </div>
       </details>
       {% endif %}
