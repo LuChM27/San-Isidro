@@ -14,7 +14,7 @@
       {% if v.anulada %}<span class="chip chip-anulada">Anulada</span>{% endif %}
     </div>
     <div class="item-meta">
-      {% for d, c in v.billetes.items() %}<span class="mini-billete b-{{ d }}" style="background:var(--c)">{{ c }}×{{ d|int|pesos }}</span> {% endfor %}
+      {% for d, c in v.billetes.items() %}<span class="mini-billete b-{{ d }}">{{ c }}×{{ d|int|pesos }}</span> {% endfor %}
     </div>
     <div class="item-meta">#{{ v.id }} · {{ v.fecha[5:16] }} · {{ v.usuario }}{% if v.referencia %} · Ref: {{ v.referencia }}{% endif %}</div>
     {% if g.user['rol']=='admin' and not v.anulada %}

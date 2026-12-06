@@ -37,7 +37,12 @@ def parse_cantidad(texto):
     return valor
 
 
+def plural(n, singular, plural_=None):
+    return f"{n} {singular if n == 1 else (plural_ or singular + 's')}"
+
+
 def registrar_filtros(app):
+    app.jinja_env.filters["plural"] = plural
     app.jinja_env.filters["pesos"] = pesos
     app.jinja_env.filters["numero"] = numero
     app.jinja_env.globals.update(DENOMINACIONES=DENOMINACIONES, CATEGORIAS=CATEGORIAS, MEDIOS=MEDIOS)

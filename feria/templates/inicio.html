@@ -8,10 +8,10 @@
 
 <h2>Recaudado en la feria</h2>
 <div class="cifras">
-  <div class="cifra cifra-total"><small>Total en bonos vendidos</small><b>{{ r.total|pesos }}</b><small>{{ r.num_ventas }} ventas · hoy {{ hoy.total|pesos }}</small></div>
-  <div class="cifra"><small>💵 Efectivo</small><b>{{ r.total_efectivo|pesos }}</b><small>{{ r.num_ventas_efectivo }} ventas</small></div>
-  <div class="cifra"><small>📱 Transferencia</small><b>{{ r.total_transferencia|pesos }}</b><small>{{ r.num_ventas_transferencia }} ventas</small></div>
-  <div class="cifra"><small>🎁 Donaciones</small><b>{{ r.num_donaciones }}</b><small>{{ r.num_donantes }} donantes</small></div>
+  <div class="cifra cifra-total"><small>Total en bonos vendidos</small><b>{{ r.total|pesos }}</b><small>{{ r.num_ventas|plural('venta') }} · hoy {{ hoy.total|pesos }}</small></div>
+  <div class="cifra"><small>💵 Efectivo</small><b>{{ r.total_efectivo|pesos }}</b><small>{{ r.num_ventas_efectivo|plural('venta') }}</small></div>
+  <div class="cifra"><small>📱 Transferencia</small><b>{{ r.total_transferencia|pesos }}</b><small>{{ r.num_ventas_transferencia|plural('venta') }}</small></div>
+  <div class="cifra cifra-don"><small>🎁 Donaciones</small><b>{{ r.num_donaciones }}</b><small>{{ r.num_donantes|plural('donante') }}</small></div>
 </div>
 
 <div class="dos-col">
@@ -19,9 +19,9 @@
     <h2>Bonos entregados</h2>
     <table class="tabla-billetes">
       {% for d, c in r.billetes.items() %}
-      <tr><td><span class="mini-billete b-{{ d }}">{{ d|pesos }}</span></td><td>{{ c }} billetes</td><td>{{ (d*c)|pesos }}</td></tr>
+      <tr><td><span class="mini-billete b-{{ d }}">{{ d|pesos }}</span></td><td>{{ c|plural('billete') }}</td><td>{{ (d*c)|pesos }}</td></tr>
       {% endfor %}
-      <tr><td><strong>Total</strong></td><td><strong>{{ r.num_billetes }} billetes</strong></td><td>{{ r.total|pesos }}</td></tr>
+      <tr><td><strong>Total</strong></td><td><strong>{{ r.num_billetes|plural('billete') }}</strong></td><td>{{ r.total|pesos }}</td></tr>
     </table>
   </section>
   <section class="tarjeta">

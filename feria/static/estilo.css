@@ -19,6 +19,7 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+html, body { overflow-x: clip; }
 body {
   margin: 0;
   font-family: var(--fuente);
@@ -109,7 +110,8 @@ legend { font-weight: 600; margin-bottom: .4rem; font-size: .95rem; }
 
 /* Selector de medio de pago */
 .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
-.opcion input { position: absolute; opacity: 0; pointer-events: none; }
+.opcion { position: relative; }
+.opcion input { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; min-height: 0; left: 0; top: 0; }
 .opcion span {
   display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: .9rem .5rem; border-radius: 14px;
   border: 2px solid var(--borde); background: #fff; font-weight: 700; cursor: pointer; text-align: center;
@@ -170,10 +172,11 @@ legend { font-weight: 600; margin-bottom: .4rem; font-size: .95rem; }
 .cifra { background: #fff; border-radius: var(--radio); padding: .9rem 1rem; box-shadow: var(--sombra); border: 1px solid var(--borde); }
 .cifra small { color: var(--sutil); font-weight: 600; display: block; }
 .cifra b { font-size: 1.35rem; display: block; margin-top: .15rem; }
-.cifra-total { grid-column: 1 / -1; background: var(--verde); color: #fff; border: 0; }
+.cifra-total, .cifra-don { grid-column: 1 / -1; }
+.cifra-total { background: var(--verde); color: #fff; border: 0; }
 .cifra-total small { color: rgba(255,255,255,.85); }
 .cifra-total b { font-size: 2rem; }
-@media (min-width: 720px) { .cifras { grid-template-columns: 2fr 1fr 1fr 1fr; } .cifra-total { grid-column: auto; } }
+@media (min-width: 720px) { .cifras { grid-template-columns: 2fr 1fr 1fr 1fr; } .cifra-total, .cifra-don { grid-column: auto; } }
 
 .tabla-billetes { width: 100%; border-collapse: collapse; }
 .tabla-billetes td { padding: .45rem .25rem; border-bottom: 1px solid var(--borde); }
