@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Exportar · Feria San Isidro{% endblock %}
+{% block content %}
+<h1 class="titulo">Exportar registros</h1>
+<section class="tarjeta">
+  <h2>Período</h2>
+  <form method="get" class="form form-fila">
+    <label>Desde <input type="date" name="desde" value="{{ desde or '' }}"></label>
+    <label>Hasta <input type="date" name="hasta" value="{{ hasta or '' }}"></label>
+    <button class="boton">Aplicar</button>
+  </form>
+  <p class="sutil" style="margin-top:.8rem">{% if desde or hasta %}Filtrado{% else %}Sin filtro: se exporta todo{% endif %} · {{ r.num_ventas }} ventas por {{ r.total|pesos }} · {{ r.num_donaciones }} donaciones</p>
+</section>
+{% set q = {'desde': desde, 'hasta': hasta} %}
+<div class="export-botones">
+  <a class="acceso acceso-bonos" href="{{ url_for('reportes.exportar_excel', **q) }}"><span>📊</span>Excel<small>Resumen, ventas y donaciones en hojas separadas</small></a>
+  <a class="acceso acceso-donar" href="{{ url_for('reportes.exportar_pdf', **q) }}"><span>📄</span>PDF<small>Informe listo para imprimir</small></a>
+</div>
+{% endblock %}

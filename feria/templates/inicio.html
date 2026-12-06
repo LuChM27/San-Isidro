@@ -1,1 +1,40 @@
-{% extends "base.html" %}{% block content %}inicio{% endblock %}
+{% extends "base.html" %}
+{% block content %}
+<h1 class="titulo">¡Hola, {{ g.user['nombre'] }}! 👋</h1>
+<div class="accesos">
+  <a class="acceso acceso-bonos" href="{{ url_for('ventas.nueva') }}"><span>💵</span>Vender bonos<small>Efectivo o transferencia</small></a>
+  <a class="acceso acceso-donar" href="{{ url_for('donaciones.nueva') }}"><span>🎁</span>Registrar donación<small>Quién, qué y cuánto</small></a>
+</div>
+
+<h2>Recaudado en la feria</h2>
+<div class="cifras">
+  <div class="cifra cifra-total"><small>Total en bonos vendidos</small><b>{{ r.total|pesos }}</b><small>{{ r.num_ventas }} ventas · hoy {{ hoy.total|pesos }}</small></div>
+  <div class="cifra"><small>💵 Efectivo</small><b>{{ r.total_efectivo|pesos }}</b><small>{{ r.num_ventas_efectivo }} ventas</small></div>
+  <div class="cifra"><small>📱 Transferencia</small><b>{{ r.total_transferencia|pesos }}</b><small>{{ r.num_ventas_transferencia }} ventas</small></div>
+  <div class="cifra"><small>🎁 Donaciones</small><b>{{ r.num_donaciones }}</b><small>{{ r.num_donantes }} donantes</small></div>
+</div>
+
+<div class="dos-col">
+  <section class="tarjeta">
+    <h2>Bonos entregados</h2>
+    <table class="tabla-billetes">
+      {% for d, c in r.billetes.items() %}
+      <tr><td><span class="mini-billete b-{{ d }}">{{ d|pesos }}</span></td><td>{{ c }} billetes</td><td>{{ (d*c)|pesos }}</td></tr>
+      {% endfor %}
+      <tr><td><strong>Total</strong></td><td><strong>{{ r.num_billetes }} billetes</strong></td><td>{{ r.total|pesos }}</td></tr>
+    </table>
+  </section>
+  <section class="tarjeta">
+    <div class="encabezado-lista"><h2 style="margin:0">Últimas donaciones</h2><a href="{{ url_for('donaciones.lista') }}">Ver todas</a></div>
+    {% for d in recientes %}
+    <div class="item" style="margin-bottom:.5rem">
+      <strong>{{ d['cantidad']|numero }} {{ d['unidad'] or '' }} · {{ d['articulo'] }}</strong>
+      <span class="item-meta">🙏 {{ d['donante'] }} · {{ d['fecha'][11:16] }}</span>
+    </div>
+    {% else %}
+    <div class="vacio"><span>🎁</span>Todavía no hay donaciones.</div>
+    {% endfor %}
+  </section>
+</div>
+<p><a class="boton" href="{{ url_for('ventas.lista') }}">Ver historial de bonos</a></p>
+{% endblock %}
