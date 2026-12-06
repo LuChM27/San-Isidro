@@ -19,7 +19,6 @@ CREATE TABLE IF NOT EXISTS ventas (
     monto INTEGER NOT NULL,
     medio TEXT NOT NULL CHECK (medio IN ('efectivo', 'transferencia')),
     referencia TEXT,
-    comprador TEXT,
     billetes_json TEXT NOT NULL,
     usuario_id INTEGER NOT NULL REFERENCES usuarios(id),
     anulada INTEGER NOT NULL DEFAULT 0

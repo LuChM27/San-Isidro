@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Vender bonos · Feria San Isidro{% endblock %}
+{% block content %}
+<nav class="pestanas">
+  <a href="{{ url_for('ventas.nueva') }}" aria-current="page">Nueva venta</a>
+  <a href="{{ url_for('ventas.lista') }}">Historial</a>
+</nav>
+{% set f = request.form %}
+<form method="post" class="form" id="form-venta" autocomplete="off">
+  <section class="tarjeta form">
+    <label>¿Cuánto paga?
+      <input class="campo-monto" name="monto" id="monto" inputmode="numeric" placeholder="$0" required value="{{ f.get('monto','') }}">
+    </label>
+    <fieldset>
+      <legend>¿Cómo paga?</legend>
+      <div class="opciones">
+        <label class="opcion"><input type="radio" name="medio" value="efectivo" required {% if f.get('medio','efectivo')=='efectivo' %}checked{% endif %}><span><b>💵</b>Efectivo</span></label>
+        <label class="opcion"><input type="radio" name="medio" value="transferencia" {% if f.get('medio')=='transferencia' %}checked{% endif %}><span><b>📱</b>Transferencia</span></label>
+      </div>
+    </fieldset>
+    <label id="campo-ref" class="{% if f.get('medio')!='transferencia' %}oculto{% endif %}">Referencia <small>(opcional: Nequi, Daviplata, nº de comprobante…)</small>
+      <input name="referencia" value="{{ f.get('referencia','') }}" maxlength="80">
+    </label>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Bonos que entregas</h2>
+    <p class="sutil">Marca cuántos billetes de cada valor le das.</p>
+    <div class="billetes">
+      {% for d in DENOMINACIONES %}
+      <div class="billete b-{{ d }}">
+        <div class="billete-valor"><small>Bono feria</small>{{ d|pesos }}</div>
+        <div class="contador" data-valor="{{ d }}">
+          <button type="button" class="menos" aria-label="Quitar un billete de {{ d|pesos }}">−</button>
+          <input name="b_{{ d }}" type="number" min="0" step="1" inputmode="numeric" value="{{ f.get('b_%d' % d, 0) or 0 }}" aria-label="Billetes de {{ d|pesos }}">
+          <button type="button" class="mas" aria-label="Agregar un billete de {{ d|pesos }}">+</button>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <div class="cuadre" id="cuadre" data-estado="">
+    <div class="cuadre-linea"><span>Bonos entregados</span><big id="suma">$0</big></div>
+    <div class="cuadre-estado" id="estado">Escribe el monto y marca los billetes.</div>
+    <button class="boton boton-principal boton-grande" id="guardar">Registrar venta</button>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  const fmt = n => "$" + Math.round(n).toLocaleString("es-CO").replace(/,/g, ".");
+  const monto = document.getElementById("monto");
+  const leerMonto = () => parseInt((monto.value || "").replace(/[^0-9]/g, ""), 10) || 0;
+  const cuadre = document.getElementById("cuadre");
+  function recalcular() {
+    let suma = 0;
+    document.querySelectorAll(".contador").forEach(c => {
+      const n = parseInt(c.querySelector("input").value, 10) || 0;
+      suma += n * parseInt(c.dataset.valor, 10);
+    });
+    const m = leerMonto();
+    document.getElementById("suma").textContent = fmt(suma);
+    const estado = document.getElementById("estado");
+    if (!m) { cuadre.dataset.estado = ""; estado.textContent = "Escribe el monto y marca los billetes."; }
+    else if (suma === m) { cuadre.dataset.estado = "ok"; estado.textContent = "✅ Cuadra con lo pagado (" + fmt(m) + ")."; }
+    else if (suma < m) { cuadre.dataset.estado = "mal"; estado.textContent = "Faltan " + fmt(m - suma) + " en bonos."; }
+    else { cuadre.dataset.estado = "mal"; estado.textContent = "Sobran " + fmt(suma - m) + " en bonos."; }
+  }
+  document.querySelectorAll(".contador").forEach(c => {
+    const input = c.querySelector("input");
+    c.querySelector(".mas").addEventListener("click", () => { input.value = (parseInt(input.value, 10) || 0) + 1; recalcular(); });
+    c.querySelector(".menos").addEventListener("click", () => { input.value = Math.max(0, (parseInt(input.value, 10) || 0) - 1); recalcular(); });
+    input.addEventListener("input", recalcular);
+  });
+  monto.addEventListener("input", () => {
+    const n = leerMonto();
+    monto.value = n ? n.toLocaleString("es-CO").replace(/,/g, ".") : "";
+    recalcular();
+  });
+  document.querySelectorAll('input[name="medio"]').forEach(r => r.addEventListener("change", () => {
+    document.getElementById("campo-ref").classList.toggle("oculto", r.value !== "transferencia" || !r.checked);
+  }));
+  document.getElementById("form-venta").addEventListener("submit", e => {
+    if (cuadre.dataset.estado !== "ok") { e.preventDefault(); recalcular(); document.getElementById("estado").scrollIntoView({block: "center"}); }
+    else { document.getElementById("guardar").disabled = true; }
+  });
+  recalcular();
+})();
+</script>
+{% endblock %}

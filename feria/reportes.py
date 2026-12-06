@@ -14,3 +14,8 @@ def inicio():
 @bp.route("/exportar")
 def exportar():
     return ""
+
+
+@bp.route("/anular/<tipo>/<int:id>", methods=("POST",))
+def anular(tipo, id):
+    return ""

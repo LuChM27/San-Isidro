@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Historial de bonos · Feria San Isidro{% endblock %}
+{% block content %}
+<nav class="pestanas">
+  <a href="{{ url_for('ventas.nueva') }}">Nueva venta</a>
+  <a href="{{ url_for('ventas.lista') }}" aria-current="page">Historial</a>
+</nav>
+<section class="lista">
+  {% for v in ventas %}
+  <article class="item {% if v.anulada %}item-anulado{% endif %}">
+    <div class="item-cuerpo">
+      <span class="monto">{{ v.monto|pesos }}</span>
+      <span class="chip chip-{{ v.medio }}">{{ MEDIOS[v.medio] }}</span>
+      {% if v.anulada %}<span class="chip chip-anulada">Anulada</span>{% endif %}
+    </div>
+    <div class="item-meta">
+      {% for d, c in v.billetes.items() %}<span class="mini-billete b-{{ d }}" style="background:var(--c)">{{ c }}×{{ d|int|pesos }}</span> {% endfor %}
+    </div>
+    <div class="item-meta">#{{ v.id }} · {{ v.fecha[5:16] }} · {{ v.usuario }}{% if v.referencia %} · Ref: {{ v.referencia }}{% endif %}</div>
+    {% if g.user['rol']=='admin' and not v.anulada %}
+    <details class="item-acciones"><summary>Anular</summary>
+      <form method="post" action="{{ url_for('reportes.anular', tipo='venta', id=v.id) }}" onsubmit="return confirm('¿Anular la venta #{{ v.id }}?')">
+        <button class="boton boton-peligro">Sí, anular esta venta</button>
+      </form>
+    </details>
+    {% endif %}
+  </article>
+  {% else %}
+  <div class="vacio"><span>💵</span>Aún no hay ventas de bonos.</div>
+  {% endfor %}
+</section>
+{% endblock %}
